@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Satta.com — Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#21262d;--bg4:#30363d;
+  --green:#3fb950;--red:#f85149;--yellow:#d29922;--blue:#58a6ff;--purple:#bc8cff;--orange:#f0883e;
+  --text:#e6edf3;--muted:#8b949e;--bd:#30363d;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
+
+/* ── LOGIN ── */
+#login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 0%,rgba(63,185,80,.07) 0%,transparent 60%),var(--bg)}
+.login-box{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:40px;width:380px;text-align:center}
+.login-box h1{font-size:22px;font-weight:800;margin-bottom:4px}
+.login-box p{color:var(--muted);font-size:13px;margin-bottom:28px}
+.login-box input{width:100%;background:var(--bg3);border:1px solid var(--bd);border-radius:6px;padding:11px 14px;color:var(--text);font-size:14px;outline:none;margin-bottom:12px;transition:border .2s}
+.login-box input:focus{border-color:var(--green)}
+.login-box button{width:100%;padding:12px;background:var(--green);border:none;border-radius:6px;color:#0d1117;font-size:14px;font-weight:700;cursor:pointer;transition:opacity .2s}
+.login-box button:hover{opacity:.9}
+.lerr{color:var(--red);font-size:12px;margin-top:10px;min-height:18px}
+
+/* ── APP SHELL ── */
+#app{display:none;min-height:100vh}
+.topbar{background:var(--bg2);border-bottom:1px solid var(--bd);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:100}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.topbar-logo{font-size:16px;font-weight:800;color:var(--text)}
+.topbar-badge{background:var(--red);color:#fff;border-radius:4px;padding:2px 8px;font-size:10px;font-weight:800}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.btn-logout{background:var(--bg3);border:1px solid var(--bd);border-radius:6px;padding:6px 14px;color:var(--muted);font-size:13px;cursor:pointer;font-weight:600}
+.btn-logout:hover{color:var(--text)}
+
+.layout{display:flex;min-height:calc(100vh - 56px)}
+.sidebar{width:220px;background:var(--bg2);border-right:1px solid var(--bd);padding:16px 0;flex-shrink:0;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto}
+.sidebar-group{margin-bottom:8px}
+.sidebar-label{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;padding:8px 16px 4px}
+.snav{display:flex;flex-direction:column;gap:1px;padding:0 8px}
+.sn{background:none;border:none;border-radius:6px;padding:8px 10px;color:var(--muted);font-size:13px;font-weight:500;cursor:pointer;text-align:left;display:flex;align-items:center;gap:8px;transition:all .15s;width:100%}
+.sn:hover{background:var(--bg3);color:var(--text)}
+.sn.on{background:var(--bg3);color:var(--text);font-weight:700}
+.sn .badge{background:var(--red);color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;font-weight:800;margin-left:auto}
+.sn .badge.yellow{background:var(--yellow)}
+
+.main{flex:1;padding:24px;overflow-y:auto;max-width:1200px}
+.pg{display:none}
+.pg.on{display:block}
+.pg-title{font-size:20px;font-weight:700;margin-bottom:4px}
+.pg-sub{color:var(--muted);font-size:13px;margin-bottom:24px}
+
+/* ── STAT CARDS ── */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:28px}
+.stat-card{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:16px}
+.stat-card .sv{font-size:26px;font-weight:800;margin-bottom:3px}
+.stat-card .sl{font-size:12px;color:var(--muted);font-weight:500}
+.stat-card.green .sv{color:var(--green)}
+.stat-card.red .sv{color:var(--red)}
+.stat-card.blue .sv{color:var(--blue)}
+.stat-card.yellow .sv{color:var(--yellow)}
+.stat-card.purple .sv{color:var(--purple)}
+
+/* ── TABLES ── */
+.card{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;overflow:hidden;margin-bottom:20px}
+.card-header{padding:14px 18px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card-title{font-size:14px;font-weight:700}
+.search-box{background:var(--bg3);border:1px solid var(--bd);border-radius:6px;padding:7px 12px;color:var(--text);font-size:13px;outline:none;width:220px}
+.search-box:focus{border-color:var(--blue)}
+table{width:100%;border-collapse:collapse}
+th{background:var(--bg3);padding:10px 14px;text-align:left;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--bd);font-size:13px;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.025)}
+.empty-row td{text-align:center;color:var(--muted);padding:40px}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:3px 9px;font-size:11px;font-weight:700;white-space:nowrap}
+.badge.pending{background:rgba(210,153,34,.15);color:var(--yellow);border:1px solid rgba(210,153,34,.3)}
+.badge.approved{background:rgba(63,185,80,.12);color:var(--green);border:1px solid rgba(63,185,80,.25)}
+.badge.rejected{background:rgba(248,81,73,.12);color:var(--red);border:1px solid rgba(248,81,73,.25)}
+.badge.paid{background:rgba(63,185,80,.12);color:var(--green);border:1px solid rgba(63,185,80,.25)}
+.badge.created{background:rgba(139,148,158,.1);color:var(--muted);border:1px solid var(--bd)}
+.badge.banned{background:rgba(248,81,73,.12);color:var(--red);border:1px solid rgba(248,81,73,.25)}
+.badge.active{background:rgba(63,185,80,.12);color:var(--green);border:1px solid rgba(63,185,80,.25)}
+.badge.win{background:rgba(63,185,80,.12);color:var(--green);border:1px solid rgba(63,185,80,.25)}
+.badge.loss{background:rgba(248,81,73,.12);color:var(--red);border:1px solid rgba(248,81,73,.25)}
+.badge.ok{background:rgba(88,166,255,.12);color:var(--blue);border:1px solid rgba(88,166,255,.25)}
+
+/* ── BUTTONS ── */
+.btn{border:none;border-radius:6px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;transition:opacity .15s;display:inline-flex;align-items:center;gap:5px}
+.btn:hover{opacity:.85}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-green{background:var(--green);color:#0d1117}
+.btn-red{background:var(--red);color:#fff}
+.btn-blue{background:var(--blue);color:#0d1117}
+.btn-ghost{background:var(--bg3);color:var(--text);border:1px solid var(--bd)}
+.btn-sm{padding:4px 9px;font-size:11px}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+.modal-overlay.on{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:24px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto}
+.modal-title{font-size:16px;font-weight:700;margin-bottom:6px}
+.modal-sub{color:var(--muted);font-size:13px;margin-bottom:20px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
+.field input,.field textarea,.field select{width:100%;background:var(--bg3);border:1px solid var(--bd);border-radius:6px;padding:9px 12px;color:var(--text);font-size:13px;outline:none;font-family:inherit}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue)}
+.field textarea{resize:vertical;min-height:70px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
+.info-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bd);font-size:13px}
+.info-row:last-child{border:none}
+.info-row .label{color:var(--muted)}
+.info-row .value{font-weight:600}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:4px;margin-bottom:20px;background:var(--bg3);border-radius:8px;padding:4px;width:fit-content}
+.tab{background:none;border:none;border-radius:6px;padding:7px 16px;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.tab.on{background:var(--bg2);color:var(--text)}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:20px;right:20px;background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:12px 18px;font-size:13px;font-weight:600;z-index:9999;transform:translateY(80px);transition:transform .3s;pointer-events:none}
+#toast.on{transform:translateY(0)}
+#toast.s{border-color:var(--green);color:var(--green)}
+#toast.e{border-color:var(--red);color:var(--red)}
+#toast.i{border-color:var(--blue);color:var(--blue)}
+
+/* ── MISC ── */
+.username-link{color:var(--blue);cursor:pointer;font-weight:600;text-decoration:none}
+.username-link:hover{text-decoration:underline}
+.monospace{font-family:monospace;font-size:12px;background:var(--bg3);padding:2px 6px;border-radius:4px}
+.text-muted{color:var(--muted)}
+.text-green{color:var(--green)}
+.text-red{color:var(--red)}
+.loading{text-align:center;padding:40px;color:var(--muted)}
+.filter-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.select-filter{background:var(--bg3);border:1px solid var(--bd);border-radius:6px;padding:7px 10px;color:var(--text);font-size:13px;outline:none;cursor:pointer}
+
+@media(max-width:768px){
+  .sidebar{display:none}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .main{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div style="font-size:36px;margin-bottom:8px">🎯</div>
+    <h1>Satta.com Admin</h1>
+    <p>Restricted access — administrators only</p>
+    <input type="text" id="admin-user" placeholder="Admin username" autocomplete="off"/>
+    <input type="password" id="admin-pass" placeholder="Admin password" onkeydown="if(event.key==='Enter')doAdminLogin()"/>
+    <button onclick="doAdminLogin()">Sign In →</button>
+    <div class="lerr" id="lerr"></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-logo">🎯 Satta.com</div>
+      <div class="topbar-badge">ADMIN</div>
+    </div>
+    <div class="topbar-right">
+      <span style="font-size:12px;color:var(--muted)" id="admin-name-display"></span>
+      <span style="font-size:11px;color:var(--muted)" id="clock"></span>
+      <button class="btn-logout" onclick="adminLogout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="sidebar">
+      <div class="sidebar-group">
+        <div class="sidebar-label">Overview</div>
+        <div class="snav">
+          <button class="sn on" onclick="showPage('dashboard',this)">📊 Dashboard</button>
+        </div>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-label">Cashout</div>
+        <div class="snav">
+          <button class="sn" onclick="showPage('redeems',this)" id="snav-redeems">🎁 Redeem Requests <span class="badge" id="pending-badge" style="display:none">0</span></button>
+        </div>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-label">Users</div>
+        <div class="snav">
+          <button class="sn" onclick="showPage('users',this)">👥 All Users</button>
+          <button class="sn" onclick="showPage('banned',this)">🚫 Banned Users</button>
+        </div>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-label">Finance</div>
+        <div class="snav">
+          <button class="sn" onclick="showPage('payments',this)">💳 Token Purchases</button>
+          <button class="sn" onclick="showPage('sessions',this)">🎮 Game Sessions</button>
+        </div>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-label">Settings</div>
+        <div class="snav">
+          <button class="sn" onclick="showPage('games',this)">🎲 Game Events</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="main">
+      <!-- DASHBOARD -->
+      <div class="pg on" id="pg-dashboard">
+        <div class="pg-title">Dashboard</div>
+        <div class="pg-sub">Platform overview — live data from Supabase</div>
+        <div class="stats-grid" id="dash-stats">
+          <div class="stat-card blue"><div class="sv" id="ds-users">—</div><div class="sl">Total Users</div></div>
+          <div class="stat-card green"><div class="sv" id="ds-sessions">—</div><div class="sl">Game Sessions</div></div>
+          <div class="stat-card yellow"><div class="sv" id="ds-wagered">—</div><div class="sl">Total Wagered (tokens)</div></div>
+          <div class="stat-card green"><div class="sv" id="ds-revenue">—</div><div class="sl">Token Purchases (INR)</div></div>
+          <div class="stat-card purple"><div class="sv" id="ds-pending">—</div><div class="sl">Pending Cashouts</div></div>
+          <div class="stat-card red"><div class="sv" id="ds-liability">—</div><div class="sl">Token Liability</div></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="card">
+            <div class="card-header"><div class="card-title">🔥 Recent Redeem Requests</div><button class="btn btn-ghost btn-sm" onclick="showPage('redeems',document.querySelector('.sn[onclick*=redeems])');loadRedeems()">View all</button></div>
+            <table><thead><tr><th>User</th><th>Reward</th><th>Status</th><th>Date</th></tr></thead>
+            <tbody id="dash-redeems"><tr class="empty-row"><td colspan="4">Loading…</td></tr></tbody></table>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">💳 Recent Purchases</div></div>
+            <table><thead><tr><th>User</th><th>Amount</th><th>Tokens</th><th>Date</th></tr></thead>
+            <tbody id="dash-payments"><tr class="empty-row"><td colspan="4">Loading…</td></tr></tbody></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-title">🏆 Top Players by Balance</div></div>
+          <table><thead><tr><th>#</th><th>Username</th><th>Balance</th><th>Games</th><th>Win Rate</th><th>Wagered</th></tr></thead>
+          <tbody id="dash-top"><tr class="empty-row"><td colspan="6">Loading…</td></tr></tbody></table>
+        </div>
+      </div>
+
+      <!-- REDEEMS -->
+      <div class="pg" id="pg-redeems">
+        <div class="pg-title">Redeem Requests</div>
+        <div class="pg-sub">Review, approve with gift card code, or reject cashout requests</div>
+        <div class="filter-bar">
+          <select class="select-filter" id="redeem-filter" onchange="loadRedeems()">
+            <option value="all">All Requests</option>
+            <option value="pending" selected>Pending Only</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" onclick="loadRedeems()">↻ Refresh</button>
+        </div>
+        <div class="card">
+          <table><thead><tr><th>User</th><th>Phone</th><th>Tier</th><th>Tokens</th><th>Reward</th><th>Status</th><th>Requested</th><th>Actions</th></tr></thead>
+          <tbody id="redeems-tbody"><tr class="empty-row"><td colspan="8">Loading…</td></tr></tbody></table>
+        </div>
+      </div>
+
+      <!-- USERS -->
+      <div class="pg" id="pg-users">
+        <div class="pg-title">All Users</div>
+        <div class="pg-sub">View, manage and moderate player accounts</div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Players</div>
+            <input class="search-box" id="user-search" placeholder="Search username…" oninput="filterUsers()"/>
+          </div>
+          <table><thead><tr><th>Username</th><th>Balance</th><th>Games</th><th>Win Rate</th><th>Wagered</th><th>Joined</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="users-tbody"><tr class="empty-row"><td colspan="8">Loading…</td></tr></tbody></table>
+        </div>
+      </div>
+
+      <!-- BANNED -->
+      <div class="pg" id="pg-banned">
+        <div class="pg-title">Banned Users</div>
+        <div class="pg-sub">Users currently banned from the platform</div>
+        <div class="card">
+          <table><thead><tr><th>Username</th><th>Balance</th><th>Ban Reason</th><th>Actions</th></tr></thead>
+          <tbody id="banned-tbody"><tr class="empty-row"><td colspan="4">Loading…</td></tr></tbody></table>
+        </div>
+      </div>
+
+      <!-- PAYMENTS -->
+      <div class="pg" id="pg-payments">
+        <div class="pg-title">Token Purchases</div>
+        <div class="pg-sub">All Stripe payment transactions</div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Transactions</div>
+            <select class="select-filter" id="payment-filter" onchange="loadPayments()">
+              <option value="all">All</option>
+              <option value="paid">Paid</option>
+              <option value="created">Pending</option>
+            </select>
+          </div>
+          <table><thead><tr><th>User</th><th>Amount (INR)</th><th>Tokens</th><th>Package</th><th>Status</th><th>Date</th><th>Payment Ref</th></tr></thead>
+          <tbody id="payments-tbody"><tr class="empty-row"><td colspan="7">Loading…</td></tr></tbody></table>
+        </div>
+      </div>
+
+      <!-- SESSIONS -->
+      <div class="pg" id="pg-sessions">
+        <div class="pg-title">Game Sessions</div>
+        <div class="pg-sub">All game activity across all players</div>
+        <div class="filter-bar">
+          <select class="select-filter" id="session-game-filter" onchange="loadSessions()">
+            <option value="">All Games</option>
+            <option value="andar_bahar">Andar Bahar</option>
+            <option value="minesweeper">Minesweeper</option>
+            <option value="rocket_crash">Rocket Crash</option>
+            <option value="bullseye">Bullseye</option>
+            <option value="plinko">Plinko</option>
+            <option value="spin_wheel">Spin Wheel</option>
+            <option value="adv_dice">Advanced Dice</option>
+            <option value="tower">Tower Climb</option>
+            <option value="crypto_trade">Crypto Trade</option>
+            <option value="penalty">Penalty Kick</option>
+            <option value="standard">Standard Games</option>
+          </select>
+          <select class="select-filter" id="session-result-filter" onchange="loadSessions()">
+            <option value="">All Results</option>
+            <option value="win">Wins</option>
+            <option value="loss">Losses</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" onclick="loadSessions()">↻ Refresh</button>
+        </div>
+        <div class="card">
+          <table><thead><tr><th>User</th><th>Game</th><th>Entry</th><th>Payout</th><th>Result</th><th>Multiplier</th><th>Detail</th><th>Date</th></tr></thead>
+          <tbody id="sessions-tbody"><tr class="empty-row"><td colspan="8">Loading…</td></tr></tbody></table>
+        </div>
+      </div>
+
+      <!-- GAMES -->
+      <div class="pg" id="pg-games">
+        <div class="pg-title">Game Events</div>
+        <div class="pg-sub">Enable or disable standard DB-driven games</div>
+        <div class="card">
+          <table><thead><tr><th>Title</th><th>Category</th><th>Options</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="games-tbody"><tr class="empty-row"><td colspan="5">Loading…</td></tr></tbody></table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<!-- Approve Redeem Modal -->
+<div class="modal-overlay" id="approve-modal">
+  <div class="modal">
+    <div class="modal-title">✅ Approve Cashout Request</div>
+    <div class="modal-sub" id="approve-modal-sub">Enter the gift card code to send to the user</div>
+    <div id="approve-info" style="background:var(--bg3);border-radius:8px;padding:14px;margin-bottom:16px;font-size:13px"></div>
+    <div class="field">
+      <label>Gift Card Code (sent to user's phone via WhatsApp)</label>
+      <input type="text" id="gc-code" placeholder="e.g. AMZN-XXXX-XXXX-XXXX" style="font-family:monospace;letter-spacing:1px"/>
+    </div>
+    <div class="field">
+      <label>Admin Note (optional, internal)</label>
+      <input type="text" id="approve-note" placeholder="e.g. Amazon ₹50 GC sent"/>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('approve-modal')">Cancel</button>
+      <button class="btn btn-green" onclick="submitApprove()">✅ Approve & Mark Sent</button>
+    </div>
+  </div>
+</div>
+
+<!-- Reject Redeem Modal -->
+<div class="modal-overlay" id="reject-modal">
+  <div class="modal">
+    <div class="modal-title">❌ Reject Cashout Request</div>
+    <div class="modal-sub">The user's tokens will be refunded automatically</div>
+    <div class="field">
+      <label>Rejection Reason (shown to user)</label>
+      <select id="reject-reason">
+        <option value="Suspicious activity detected">Suspicious activity detected</option>
+        <option value="Account under review">Account under review</option>
+        <option value="Wagering requirement not met">Wagering requirement not met</option>
+        <option value="Invalid account information">Invalid account information</option>
+        <option value="Other">Other (specify below)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Custom Note (optional)</label>
+      <input type="text" id="reject-note" placeholder="Additional details…"/>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('reject-modal')">Cancel</button>
+      <button class="btn btn-red" onclick="submitReject()">❌ Reject & Refund Tokens</button>
+    </div>
+  </div>
+</div>
+
+<!-- User Detail Modal -->
+<div class="modal-overlay" id="user-modal">
+  <div class="modal" style="max-width:540px">
+    <div class="modal-title" id="um-title">User Details</div>
+    <div id="um-body"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('user-modal')">Close</button>
+      <button class="btn btn-blue" id="um-adj-btn" onclick="showAdjBalance()">💰 Adjust Balance</button>
+      <button class="btn btn-red" id="um-ban-btn" onclick="toggleBan()">🚫 Ban User</button>
+    </div>
+  </div>
+</div>
+
+<!-- Adjust Balance Modal -->
+<div class="modal-overlay" id="adj-modal">
+  <div class="modal">
+    <div class="modal-title">💰 Adjust Token Balance</div>
+    <div class="modal-sub" id="adj-sub">Current balance: —</div>
+    <div class="field">
+      <label>New Balance (tokens)</label>
+      <input type="number" id="adj-balance" min="0" max="10000000"/>
+    </div>
+    <div class="field">
+      <label>Reason (required)</label>
+      <input type="text" id="adj-reason" placeholder="e.g. Bonus reward, support correction…"/>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('adj-modal')">Cancel</button>
+      <button class="btn btn-green" onclick="submitAdjBalance()">Save Balance</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+// ── CONFIGURATION ──────────────────────────────────────────────────────────
+const SUPABASE_URL  = 'https://astimlglwsdsqexwjwro.supabase.co'
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFzdGltbGdsd3Nkc3FleHdqd3JvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1OTM2ODYsImV4cCI6MjA4OTE2OTY4Nn0.u-Er1Wb1lK9ynK0Lv8a30T1UtKP7Yd7tOEdqx8quTz8'
+
+// ⚠️  CHANGE THESE BEFORE DEPLOYING ⚠️
+const ADMIN_CREDENTIALS = {
+  'admin': 'Satta@Admin2026!',   // username: password
+}
+
+const SB = supabase.createClient(SUPABASE_URL, SUPABASE_ANON)
+const g = id => document.getElementById(id)
+const fmt = n => Number(n).toLocaleString('en-IN')
+const fmtInr = n => '₹' + Number(n).toLocaleString('en-IN')
+const fdate = d => d ? new Date(d).toLocaleDateString('en-IN', {day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '—'
+const fshort = d => d ? new Date(d).toLocaleDateString('en-IN', {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) : '—'
+
+function toast(msg, t='s') {
+  const el = g('toast'); el.textContent = msg; el.className = `on ${t}`
+  clearTimeout(el._t); el._t = setTimeout(() => el.className = '', 3500)
+}
+function openModal(id) { g(id).classList.add('on') }
+function closeModal(id) { g(id).classList.remove('on') }
+
+// ── AUTH ────────────────────────────────────────────────────────────────────
+let currentAdmin = null
+let activeRedeemId = null, activeUserId = null, activeUserData = null
+
+function doAdminLogin() {
+  const user = g('admin-user').value.trim()
+  const pass = g('admin-pass').value
+  if (!user || !pass) { g('lerr').textContent = 'Enter credentials'; return }
+  if (ADMIN_CREDENTIALS[user] === pass) {
+    currentAdmin = user
+    sessionStorage.setItem('admin_sess', user)
+    g('login-screen').style.display = 'none'
+    g('app').style.display = 'block'
+    g('admin-name-display').textContent = `👤 ${user}`
+    startClock()
+    loadDashboard()
+    loadRedeems()
+  } else {
+    g('lerr').textContent = 'Invalid admin credentials'
+    g('admin-pass').value = ''
+  }
+}
+function adminLogout() {
+  sessionStorage.removeItem('admin_sess')
+  currentAdmin = null
+  g('app').style.display = 'none'
+  g('login-screen').style.display = 'flex'
+  g('admin-user').value = ''; g('admin-pass').value = ''; g('lerr').textContent = ''
+}
+;(()=>{
+  const s = sessionStorage.getItem('admin_sess')
+  if (s && ADMIN_CREDENTIALS[s]) {
+    currentAdmin = s
+    g('login-screen').style.display = 'none'
+    g('app').style.display = 'block'
+    g('admin-name-display').textContent = `👤 ${s}`
+    startClock(); loadDashboard(); loadRedeems()
+  }
+})()
+
+function startClock() {
+  const update = () => { g('clock').textContent = new Date().toLocaleTimeString('en-IN') }
+  update(); setInterval(update, 1000)
+}
+
+// ── PAGE NAV ────────────────────────────────────────────────────────────────
+const PAGE_LOADERS = {
+  dashboard: loadDashboard,
+  redeems:   loadRedeems,
+  users:     loadUsers,
+  banned:    loadBanned,
+  payments:  loadPayments,
+  sessions:  loadSessions,
+  games:     loadGames,
+}
+function showPage(id, btn) {
+  document.querySelectorAll('.pg').forEach(p => p.classList.remove('on'))
+  document.querySelectorAll('.sn').forEach(b => b.classList.remove('on'))
+  g('pg-'+id).classList.add('on')
+  if (btn) btn.classList.add('on')
+  if (PAGE_LOADERS[id]) PAGE_LOADERS[id]()
+}
+
+// ── TIER HELPERS ────────────────────────────────────────────────────────────
+const TIERS = [
+  {id:1, name:'Starter 🌟', reward:'₹29',  balReq:2500},
+  {id:2, name:'Skilled ⭐',  reward:'₹99',  balReq:8000},
+  {id:3, name:'Elite 💎',   reward:'₹249', balReq:20000},
+]
+function tierName(n) { return TIERS[n-1]?.name || `Tier ${n}` }
+function tierReward(n) { return TIERS[n-1]?.reward || '—' }
+
+// ── DASHBOARD ────────────────────────────────────────────────────────────────
+async function loadDashboard() {
+  try {
+    const [
+      {data: users},
+      {data: sessions},
+      {data: payments},
+      {data: redeems},
+      {data: topPlayers}
+    ] = await Promise.all([
+      SB.from('profiles').select('balance,total_wagered,total_bets,total_wins,username,created_at').order('balance',{ascending:false}),
+      SB.from('game_sessions').select('entry_fee,payout,result,game_name,profiles(username),created_at').order('created_at',{ascending:false}).limit(100),
+      SB.from('payments').select('id,player_id,amount_inr,tokens_credited,status,profiles(username),created_at,package_id').order('created_at',{ascending:false}).limit(20),
+      SB.from('redeem_requests').select('*,profiles(username)').eq('status','pending').order('created_at',{ascending:false}).limit(5),
+      SB.from('profiles').select('id,username,balance,total_bets,total_wins,total_wagered').order('balance',{ascending:false}).limit(10)
+    ])
+
+    // Stats
+    const totalBalance = users?.reduce((s,u) => s + parseFloat(u.balance||0), 0) || 0
+    const totalWagered = users?.reduce((s,u) => s + parseFloat(u.total_wagered||0), 0) || 0
+    const totalRevenue = payments?.filter(p=>p.status==='paid').reduce((s,p)=>s+parseFloat(p.amount_inr||0),0) || 0
+    const pendingCount = await SB.from('redeem_requests').select('id',{count:'exact',head:true}).eq('status','pending')
+
+    g('ds-users').textContent    = fmt(users?.length || 0)
+    g('ds-sessions').textContent = fmt(sessions?.length || 0)
+    g('ds-wagered').textContent  = fmt(Math.round(totalWagered))
+    g('ds-revenue').textContent  = fmtInr(totalRevenue)
+    g('ds-pending').textContent  = fmt(pendingCount.count || 0)
+    g('ds-liability').textContent= fmt(Math.round(totalBalance))
+
+    // Update sidebar badge
+    const pc = pendingCount.count || 0
+    const badge = g('pending-badge')
+    if (pc > 0) { badge.style.display = 'inline'; badge.textContent = pc }
+    else badge.style.display = 'none'
+
+    // Recent redeems
+    g('dash-redeems').innerHTML = redeems?.length
+      ? redeems.map(r => `<tr>
+          <td><span class="username-link" onclick="viewUser('${r.player_id}')">${r.profiles?.username||'—'}</span></td>
+          <td>${tierReward(r.tier_id||1)}</td>
+          <td><span class="badge ${r.status}">${r.status}</span></td>
+          <td class="text-muted">${fshort(r.created_at)}</td>
+        </tr>`).join('')
+      : '<tr class="empty-row"><td colspan="4">No redeem requests</td></tr>'
+
+    // Recent payments
+    g('dash-payments').innerHTML = payments?.filter(p=>p.status==='paid').slice(0,5).length
+      ? payments.filter(p=>p.status==='paid').slice(0,5).map(p => `<tr>
+          <td><span class="username-link" onclick="viewUser('${p.player_id}')">${p.profiles?.username||'—'}</span></td>
+          <td class="text-green">${fmtInr(p.amount_inr)}</td>
+          <td>${fmt(p.tokens_credited)}</td>
+          <td class="text-muted">${fshort(p.created_at)}</td>
+        </tr>`).join('')
+      : '<tr class="empty-row"><td colspan="4">No purchases yet</td></tr>'
+
+    // Top players
+    g('dash-top').innerHTML = topPlayers?.map((p,i) => `<tr>
+      <td class="text-muted">${i+1}</td>
+      <td><span class="username-link" onclick="viewUser('${p.id||''}')">${p.username}</span></td>
+      <td class="text-green"><strong>${fmt(p.balance)}</strong></td>
+      <td>${fmt(p.total_bets||0)}</td>
+      <td>${p.total_bets>0?Math.round((p.total_wins/p.total_bets)*100)+'%':'—'}</td>
+      <td class="text-muted">${fmt(p.total_wagered||0)}</td>
+    </tr>`).join('') || '<tr class="empty-row"><td colspan="6">No players</td></tr>'
+
+  } catch(e) { console.error('dashboard', e) }
+}
+
+// ── REDEEM REQUESTS ──────────────────────────────────────────────────────────
+async function loadRedeems() {
+  const filter = g('redeem-filter')?.value || 'pending'
+  let q = SB.from('redeem_requests').select('*,profiles(username,phone_number,balance)').order('created_at',{ascending:false})
+  if (filter !== 'all') q = q.eq('status', filter)
+  const {data, error} = await q.limit(100)
+  if (error) { toast('Error loading redeems','e'); return }
+
+  g('redeems-tbody').innerHTML = data?.length
+    ? data.map(r => `<tr>
+        <td><span class="username-link" onclick="viewUser('${r.player_id}')">${r.profiles?.username||'—'}</span></td>
+        <td>${r.profiles?.phone_number ? `<span class="monospace">${r.profiles.phone_number}</span>` : '<span class="text-muted">Not set</span>'}</td>
+        <td>${tierName(r.tier_id||1)}</td>
+        <td>${fmt(r.tokens_redeemed)} 🪙</td>
+        <td><strong>${tierReward(r.tier_id||1)}</strong></td>
+        <td><span class="badge ${r.status}">${r.status}</span></td>
+        <td class="text-muted">${fshort(r.created_at)}</td>
+        <td>
+          ${r.status==='pending' ? `
+            <button class="btn btn-green btn-sm" onclick="openApproveModal('${r.id}','${r.profiles?.username||''}','${tierReward(r.tier_id||1)}','${r.profiles?.phone_number||''}','${r.player_id}','${r.tokens_redeemed}')">✅ Approve</button>
+            <button class="btn btn-red btn-sm" style="margin-left:4px" onclick="openRejectModal('${r.id}','${r.player_id}','${r.tokens_redeemed}')">❌ Reject</button>
+          ` : r.status==='approved' ? `<span class="text-muted" style="font-size:12px">${r.gift_card_code ? `GC: <span class="monospace">${r.gift_card_code}</span>` : '—'}</span>` : `<span class="text-muted" style="font-size:12px">${r.rejection_reason||'—'}</span>`}
+        </td>
+      </tr>`).join('')
+    : '<tr class="empty-row"><td colspan="8">No requests found</td></tr>'
+
+  // Update pending count
+  const pending = data?.filter(r=>r.status==='pending').length || 0
+  const badge = g('pending-badge')
+  if(pending > 0) { badge.style.display='inline'; badge.textContent=pending }
+  else badge.style.display='none'
+}
+
+function openApproveModal(redeemId, username, reward, phone, playerId, tokens) {
+  activeRedeemId = redeemId
+  g('approve-modal-sub').textContent = `Approving cashout for ${username} — ${reward}`
+  g('approve-info').innerHTML = `
+    <div class="info-row"><span class="label">Username</span><span class="value">${username}</span></div>
+    <div class="info-row"><span class="label">Phone (for WhatsApp)</span><span class="value">${phone||'⚠️ Not provided'}</span></div>
+    <div class="info-row"><span class="label">Reward Value</span><span class="value" style="color:var(--green)">${reward}</span></div>
+    <div class="info-row"><span class="label">Tokens Deducted</span><span class="value">${fmt(tokens)} 🪙</span></div>
+    <div style="margin-top:10px;padding:10px;background:rgba(210,153,34,.1);border-radius:6px;font-size:12px;color:var(--yellow)">
+      📋 Steps: 1) Buy Amazon/Flipkart gift card for ${reward} &nbsp; 2) Paste code below &nbsp; 3) Click Approve
+    </div>`
+  g('gc-code').value = ''; g('approve-note').value = ''
+  openModal('approve-modal')
+}
+
+async function submitApprove() {
+  const code = g('gc-code').value.trim()
+  if (!code) { toast('Enter gift card code!','e'); return }
+  const note = g('approve-note').value.trim()
+  try {
+    const {error} = await SB.from('redeem_requests').update({
+      status: 'approved',
+      gift_card_code: code,
+      admin_note: note || null,
+      processed_at: new Date().toISOString()
+    }).eq('id', activeRedeemId)
+    if (error) throw error
+    closeModal('approve-modal')
+    toast('✅ Redeem approved! Gift card code saved.', 's')
+    loadRedeems()
+    loadDashboard()
+  } catch(e) { toast('Error: '+e.message, 'e') }
+}
+
+let activeRejectPlayerId = null, activeRejectTokens = 0
+function openRejectModal(redeemId, playerId, tokens) {
+  activeRedeemId = redeemId
+  activeRejectPlayerId = playerId
+  activeRejectTokens = parseFloat(tokens)
+  g('reject-note').value = ''
+  openModal('reject-modal')
+}
+
+async function submitReject() {
+  const reason = g('reject-reason').value
+  const note = g('reject-note').value.trim()
+  try {
+    // Get current balance to refund
+    const {data: prof} = await SB.from('profiles').select('balance').eq('id', activeRejectPlayerId).single()
+    const newBal = parseFloat(prof.balance) + activeRejectTokens
+
+    await Promise.all([
+      SB.from('redeem_requests').update({
+        status: 'rejected',
+        rejection_reason: note ? `${reason} — ${note}` : reason,
+        processed_at: new Date().toISOString()
+      }).eq('id', activeRedeemId),
+      // Refund tokens
+      SB.from('profiles').update({ balance: newBal, redeem_tier: Math.max(0, (prof.redeem_tier||1)-1) }).eq('id', activeRejectPlayerId)
+    ])
+    closeModal('reject-modal')
+    toast('❌ Request rejected. Tokens refunded to user.', 'i')
+    loadRedeems(); loadDashboard()
+  } catch(e) { toast('Error: '+e.message, 'e') }
+}
+
+// ── USERS ────────────────────────────────────────────────────────────────────
+let allUsers = []
+async function loadUsers() {
+  const {data, error} = await SB.from('profiles').select('*').order('balance',{ascending:false})
+  if (error) { toast('Error loading users','e'); return }
+  allUsers = data || []
+  renderUsers(allUsers.filter(u => !u.is_banned))
+}
+function filterUsers() {
+  const q = g('user-search').value.toLowerCase()
+  renderUsers(allUsers.filter(u => !u.is_banned && u.username?.toLowerCase().includes(q)))
+}
+function renderUsers(users) {
+  g('users-tbody').innerHTML = users.length
+    ? users.map(u => `<tr>
+        <td><span class="username-link" onclick="viewUser('${u.id}')">${u.username}</span></td>
+        <td><strong class="text-green">${fmt(u.balance)}</strong></td>
+        <td>${fmt(u.total_bets||0)}</td>
+        <td>${u.total_bets>0?Math.round(((u.total_wins||0)/u.total_bets)*100)+'%':'—'}</td>
+        <td>${fmt(u.total_wagered||0)}</td>
+        <td class="text-muted">${fshort(u.created_at)}</td>
+        <td><span class="badge active">Active</span></td>
+        <td>
+          <button class="btn btn-ghost btn-sm" onclick="viewUser('${u.id}')">👁 View</button>
+          <button class="btn btn-red btn-sm" style="margin-left:4px" onclick="quickBan('${u.id}','${u.username}')">🚫</button>
+        </td>
+      </tr>`).join('')
+    : '<tr class="empty-row"><td colspan="8">No users found</td></tr>'
+}
+
+async function loadBanned() {
+  const {data} = await SB.from('profiles').select('*').eq('is_banned',true)
+  g('banned-tbody').innerHTML = data?.length
+    ? data.map(u => `<tr>
+        <td><span class="username-link" onclick="viewUser('${u.id}')">${u.username}</span></td>
+        <td>${fmt(u.balance)}</td>
+        <td class="text-muted">${u.ban_reason||'No reason given'}</td>
+        <td><button class="btn btn-green btn-sm" onclick="unbanUser('${u.id}','${u.username}')">✅ Unban</button></td>
+      </tr>`).join('')
+    : '<tr class="empty-row"><td colspan="4">No banned users</td></tr>'
+}
+
+async function viewUser(userId) {
+  if (!userId || userId === 'undefined') return
+  const {data: u} = await SB.from('profiles').select('*').eq('id', userId).single()
+  if (!u) { toast('User not found','e'); return }
+  activeUserId = userId; activeUserData = u
+
+  const {data: sessions} = await SB.from('game_sessions').select('game_name,result,entry_fee,payout,created_at').eq('player_id', userId).order('created_at',{ascending:false}).limit(5)
+  const {data: redeems} = await SB.from('redeem_requests').select('*').eq('player_id', userId).order('created_at',{ascending:false}).limit(3)
+
+  g('um-title').textContent = `👤 ${u.username} ${u.is_banned ? '🚫' : ''}`
+  g('um-ban-btn').textContent = u.is_banned ? '✅ Unban User' : '🚫 Ban User'
+  g('um-ban-btn').className = u.is_banned ? 'btn btn-green' : 'btn btn-red'
+  g('um-adj-btn').style.display = u.is_banned ? 'none' : 'inline-flex'
+
+  g('um-body').innerHTML = `
+    <div style="background:var(--bg3);border-radius:8px;padding:14px;margin-bottom:16px">
+      <div class="info-row"><span class="label">ID</span><span class="value monospace">${u.id.slice(0,16)}…</span></div>
+      <div class="info-row"><span class="label">Balance</span><span class="value text-green">${fmt(u.balance)} tokens</span></div>
+      <div class="info-row"><span class="label">Phone</span><span class="value">${u.phone_number||'<span class="text-muted">Not set</span>'}</span></div>
+      <div class="info-row"><span class="label">Games Played</span><span class="value">${fmt(u.total_bets||0)}</span></div>
+      <div class="info-row"><span class="label">Win Rate</span><span class="value">${u.total_bets>0?Math.round(((u.total_wins||0)/u.total_bets)*100)+'%':'—'}</span></div>
+      <div class="info-row"><span class="label">Total Wagered</span><span class="value">${fmt(u.total_wagered||0)} tokens</span></div>
+      <div class="info-row"><span class="label">Login Streak</span><span class="value">${u.login_streak||0} 🔥</span></div>
+      <div class="info-row"><span class="label">Redeem Tier</span><span class="value">${tierName(u.redeem_tier||0)}</span></div>
+      <div class="info-row"><span class="label">Joined</span><span class="value">${fdate(u.created_at)}</span></div>
+      ${u.is_banned ? `<div class="info-row"><span class="label">Ban Reason</span><span class="value text-red">${u.ban_reason||'—'}</span></div>` : ''}
+    </div>
+
+    ${sessions?.length ? `
+    <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:8px">Recent Games</div>
+    <div style="background:var(--bg3);border-radius:8px;overflow:hidden;margin-bottom:16px">
+      ${sessions.map(s=>`
+        <div style="display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--bd);font-size:12px">
+          <span>${s.game_name||s.game_type}</span>
+          <span class="badge ${s.result}">${s.result}</span>
+          <span>${fmt(s.entry_fee)} → ${fmt(s.payout)}</span>
+          <span class="text-muted">${fshort(s.created_at)}</span>
+        </div>`).join('')}
+    </div>` : ''}
+
+    ${redeems?.length ? `
+    <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:8px">Redeem Requests</div>
+    <div style="background:var(--bg3);border-radius:8px;overflow:hidden">
+      ${redeems.map(r=>`
+        <div style="display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--bd);font-size:12px">
+          <span>${tierReward(r.tier_id||1)}</span>
+          <span class="badge ${r.status}">${r.status}</span>
+          <span class="text-muted">${fshort(r.created_at)}</span>
+        </div>`).join('')}
+    </div>` : ''}
+  `
+  openModal('user-modal')
+}
+
+async function quickBan(userId, username) {
+  if (!confirm(`Ban user "${username}"? They won't be able to log in.`)) return
+  const reason = prompt('Ban reason (required):')
+  if (!reason) return
+  await SB.from('profiles').update({is_banned:true, ban_reason:reason}).eq('id', userId)
+  toast(`🚫 ${username} banned`, 'e')
+  loadUsers(); closeModal('user-modal')
+}
+async function unbanUser(userId, username) {
+  if (!confirm(`Unban user "${username}"?`)) return
+  await SB.from('profiles').update({is_banned:false, ban_reason:null}).eq('id', userId)
+  toast(`✅ ${username} unbanned`, 's')
+  loadBanned(); loadUsers(); closeModal('user-modal')
+}
+async function toggleBan() {
+  if (!activeUserData) return
+  if (activeUserData.is_banned) {
+    await unbanUser(activeUserId, activeUserData.username)
+  } else {
+    await quickBan(activeUserId, activeUserData.username)
+  }
+}
+
+function showAdjBalance() {
+  if (!activeUserData) return
+  g('adj-sub').textContent = `Current balance: ${fmt(activeUserData.balance)} tokens`
+  g('adj-balance').value = activeUserData.balance
+  g('adj-reason').value = ''
+  closeModal('user-modal')
+  openModal('adj-modal')
+}
+async function submitAdjBalance() {
+  const nb = parseFloat(g('adj-balance').value)
+  const reason = g('adj-reason').value.trim()
+  if (!nb || nb < 0) { toast('Enter valid balance','e'); return }
+  if (!reason) { toast('Enter reason','e'); return }
+  try {
+    await SB.from('profiles').update({
+      balance: nb,
+      admin_note: `[${new Date().toLocaleDateString('en-IN')}] Adjusted by admin: ${reason}. Previous: ${activeUserData.balance}`
+    }).eq('id', activeUserId)
+    toast(`✅ Balance updated to ${fmt(nb)} tokens`, 's')
+    closeModal('adj-modal')
+    loadUsers(); loadDashboard()
+  } catch(e) { toast('Error: '+e.message,'e') }
+}
+
+// ── PAYMENTS ─────────────────────────────────────────────────────────────────
+async function loadPayments() {
+  const filter = g('payment-filter')?.value || 'all'
+  let q = SB.from('payments').select('*,profiles(username)').order('created_at',{ascending:false}).limit(100)
+  if (filter !== 'all') q = q.eq('status', filter)
+  const {data} = await q
+  g('payments-tbody').innerHTML = data?.length
+    ? data.map(p => `<tr>
+        <td><span class="username-link" onclick="viewUser('${p.player_id}')">${p.profiles?.username||'—'}</span></td>
+        <td class="${p.status==='paid'?'text-green':''}">${fmtInr(p.amount_inr)}</td>
+        <td>${fmt(p.tokens_credited)}</td>
+        <td class="text-muted">${p.package_id||'—'}</td>
+        <td><span class="badge ${p.status}">${p.status}</span></td>
+        <td class="text-muted">${fshort(p.created_at)}</td>
+        <td><span class="monospace" style="font-size:11px">${((p.stripe_session_id||p.stripe_payment_intent||p.razorpay_payment_id||'—')).slice(0,24)}</span></td>
+      </tr>`).join('')
+    : '<tr class="empty-row"><td colspan="7">No payments found</td></tr>'
+}
+
+// ── SESSIONS ─────────────────────────────────────────────────────────────────
+async function loadSessions() {
+  const gameF = g('session-game-filter')?.value || ''
+  const resultF = g('session-result-filter')?.value || ''
+  let q = SB.from('game_sessions').select('*,profiles(username)').order('created_at',{ascending:false}).limit(100)
+  if (gameF) q = q.eq('game_type', gameF)
+  if (resultF) q = q.eq('result', resultF)
+  const {data} = await q
+  g('sessions-tbody').innerHTML = data?.length
+    ? data.map(s => `<tr>
+        <td><span class="username-link" onclick="viewUser('${s.player_id}')">${s.profiles?.username||'—'}</span></td>
+        <td>${s.game_name||s.game_type}</td>
+        <td>${fmt(s.entry_fee)}</td>
+        <td class="${s.payout>s.entry_fee?'text-green':s.payout===0?'text-red':''}">${fmt(s.payout)}</td>
+        <td><span class="badge ${s.result}">${s.result}</span></td>
+        <td>${parseFloat(s.multiplier||0).toFixed(2)}×</td>
+        <td class="text-muted" style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${s.detail||''}">${s.detail||'—'}</td>
+        <td class="text-muted">${fshort(s.created_at)}</td>
+      </tr>`).join('')
+    : '<tr class="empty-row"><td colspan="8">No sessions found</td></tr>'
+}
+
+// ── GAME EVENTS ───────────────────────────────────────────────────────────────
+async function loadGames() {
+  const {data} = await SB.from('bet_events').select('*').order('created_at')
+  g('games-tbody').innerHTML = data?.length
+    ? data.map(ev => `<tr>
+        <td><strong>${ev.title}</strong></td>
+        <td class="text-muted">${ev.category}</td>
+        <td>${ev.options?.map(o=>`<span class="badge ${o.multiplier>=2?'win':'ok'}" style="margin-right:3px">${o.label} ×${o.multiplier}</span>`).join('')||'—'}</td>
+        <td><span class="badge ${ev.is_active?'approved':'rejected'}">${ev.is_active?'Active':'Disabled'}</span></td>
+        <td>
+          <button class="btn ${ev.is_active?'btn-red':'btn-green'} btn-sm" onclick="toggleGame('${ev.id}',${ev.is_active})">
+            ${ev.is_active ? '⏸ Disable' : '▶ Enable'}
+          </button>
+        </td>
+      </tr>`).join('')
+    : '<tr class="empty-row"><td colspan="5">No events found</td></tr>'
+}
+async function toggleGame(id, currentState) {
+  await SB.from('bet_events').update({is_active: !currentState}).eq('id', id)
+  toast(currentState ? 'Game disabled' : 'Game enabled ✅', currentState?'e':'s')
+  loadGames()
+}
+
+
+</script>
+</body>
+</html>
