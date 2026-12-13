@@ -1,0 +1,24 @@
+{
+  "palette": {
+    "bg": "#070A14",
+    "card": "#0F1628",
+    "border": "#1E2C4C",
+    "fg": "#EEF2FF",
+    "muted": "#8B96B8",
+    "accent": "#5E8DFF",
+    "accent2": "#22D3EE"
+  },
+  "title": "Zero-Build Web & Supabase Architecture",
+  "subtitle": "Modular Vanilla JS, Layered Design Tokens, PostgreSQL Migrations, and Edge CSP Headers",
+  "cols": 4,
+  "items": [
+    { "name": "HTML5 Canvas", "role": "11 Live Visuals", "slug": "html5", "color": "#E34F26" },
+    { "name": "JavaScript", "role": "18 Modular Scripts", "slug": "javascript", "color": "#F7DF1E" },
+    { "name": "CSS3 Tokens", "role": "5 Layered Sheets", "slug": "css", "color": "#663399" },
+    { "name": "Supabase", "role": "Auth + DB Client", "slug": "supabase", "color": "#3ECF8E" },
+    { "name": "PostgreSQL", "role": "4 SQL Migrations", "slug": "postgresql", "color": "#60A5FA" },
+    { "name": "Vercel Edge", "role": "CSP + cleanUrls", "slug": "vercel", "color": "#F4F4F5" },
+    { "name": "Cloudflare", "role": "Pages _headers", "slug": "cloudflare", "color": "#F38020" },
+    { "name": "Git Workflow", "role": "Zero-Build Deploy", "slug": "git", "color": "#F05032" }
+  ]
+}

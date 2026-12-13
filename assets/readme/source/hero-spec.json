@@ -1,0 +1,31 @@
+{
+  "palette": {
+    "bg": "#070A14",
+    "card": "#0F1628",
+    "border": "#1E2C4C",
+    "fg": "#EEF2FF",
+    "muted": "#8B96B8",
+    "accent": "#5E8DFF",
+    "accent2": "#22D3EE"
+  },
+  "mode": "split-proof",
+  "eyebrow": "ZERO-BUILD WEB ARCADE · SUPABASE POSTGRES",
+  "name": "SattaEX",
+  "titleLines": ["SattaEX", "Play Smart."],
+  "tagline": "11 interactive HTML5 Canvas and physics mini-games with instant guest play, XP progression, and Supabase atomic settlement.",
+  "waveBackdrop": true,
+  "badges": [
+    { "label": "Vanilla JS ES6+", "slug": "javascript" },
+    { "label": "HTML5 Canvas", "slug": "html5" },
+    { "label": "CSS3 Tokens", "slug": "css" },
+    { "label": "Supabase RLS", "slug": "supabase" }
+  ],
+  "proof": {
+    "heading": "LIVE ARCADE SUBSYSTEMS",
+    "modules": [
+      { "name": "11 Game Engines", "detail": "Rocket Crash, Plinko, Mines, Andar Bahar", "slug": "javascript", "color": "#5E8DFF" },
+      { "name": "Engagement Layer", "detail": "Levels, 9 Daily Quests, 15 Achievements", "slug": "html5", "color": "#22D3EE" },
+      { "name": "Supabase Backend", "detail": "Auth + RLS + settle_round() SQL RPC", "slug": "supabase", "color": "#2EE6A8" }
+    ]
+  }
+}

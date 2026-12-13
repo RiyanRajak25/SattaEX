@@ -1,0 +1,209 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1200px;
+    height: 640px;
+    overflow: hidden;
+    background: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .board {
+    width: 1200px;
+    height: 640px;
+    border-radius: 26px;
+    background: #070A14;
+    border: 1.5px solid #1E2C4C;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 276px 1fr;
+    gap: 20px;
+  }
+  .phone-col {
+    background: #0B101F;
+    border: 1.5px solid #1E2C4C;
+    border-radius: 22px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .col-hdr {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #22D3EE;
+    white-space: nowrap;
+  }
+  .col-muted {
+    color: #8B96B8;
+  }
+  .phone-shell {
+    width: 232px;
+    height: 516px;
+    background: #04060D;
+    border: 2px solid #1E2C4C;
+    border-radius: 26px;
+    padding: 7px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .phone-shell img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 19px;
+    background: #070A14;
+  }
+  .right-col {
+    display: grid;
+    grid-template-rows: 300px 1fr;
+    gap: 18px;
+  }
+  .panel {
+    background: #0B101F;
+    border: 1.5px solid #1E2C4C;
+    border-radius: 22px;
+    padding: 15px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .panel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .panel-title {
+    font-size: 17px;
+    font-weight: 750;
+    color: #EEF2FF;
+    letter-spacing: -0.02em;
+  }
+  .pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #2EE6A8;
+    background: rgba(46, 230, 168, 0.12);
+    border: 1px solid rgba(46, 230, 168, 0.35);
+    padding: 4px 10px;
+    border-radius: 99px;
+  }
+  .pill.indigo {
+    color: #93C5FD;
+    background: rgba(94, 141, 255, 0.14);
+    border-color: rgba(94, 141, 255, 0.4);
+  }
+  .top-shots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    flex: 1;
+  }
+  .bot-shots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    flex: 1;
+  }
+  .shot-box {
+    background: #070A14;
+    border: 1px solid #1E2C4C;
+    border-radius: 14px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  .shot-box img {
+    width: 100%;
+    height: 196px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #070A14;
+  }
+  .bot-shots .shot-box img {
+    height: 174px;
+  }
+  .cap {
+    margin-top: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    color: #8B96B8;
+    text-align: center;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <div class="board">
+    <div class="phone-col">
+      <div class="col-hdr">
+        <span>MOBILE RESPONSIVE</span>
+        <span class="col-muted">390×844</span>
+      </div>
+      <div class="phone-shell">
+        <img src="./captures/home-mobile.png" alt="SattaEX mobile guest lobby UI">
+      </div>
+      <div class="col-hdr">
+        <span class="col-muted">ZERO-SIGNUP GUEST</span>
+        <span>500 🪙</span>
+      </div>
+    </div>
+
+    <div class="right-col">
+      <div class="panel">
+        <div class="panel-top">
+          <span class="panel-title">Guest Onboarding, Game Lobby &amp; Retention System</span>
+          <span class="pill">LIVE COMPILED CAPTURES</span>
+        </div>
+        <div class="top-shots">
+          <div class="shot-box">
+            <img src="./captures/games-grid.png" alt="SattaEX all games catalog view">
+            <div class="cap">All Games Catalog (11 Modules &amp; Odds Badges)</div>
+          </div>
+          <div class="shot-box">
+            <img src="./captures/profile-quests.png" alt="SattaEX player profile, XP bar and achievements">
+            <div class="cap">Player Profile, Level XP &amp; 15 Achievements</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-top">
+          <span class="panel-title">Interactive HTML5 Canvas &amp; Physics Game Modals</span>
+          <span class="pill indigo">PLINKO · MINES · ROCKET CRASH</span>
+        </div>
+        <div class="bot-shots">
+          <div class="shot-box">
+            <img src="./captures/plinko-modal.png" alt="SattaEX Plinko physics pegboard modal">
+            <div class="cap">Plinko · Low/Mid/High (up to 29×)</div>
+          </div>
+          <div class="shot-box">
+            <img src="./captures/mines-modal.png" alt="SattaEX 5x5 Minesweeper grid modal">
+            <div class="cap">Minesweeper · 5×5 Grid (up to 60×)</div>
+          </div>
+          <div class="shot-box">
+            <img src="./captures/splash.png" alt="SattaEX instant guest entry card">
+            <div class="cap">Instant Display-Name Splash Entry</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

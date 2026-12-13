@@ -1,0 +1,32 @@
+{
+  "theme": "dark",
+  "type": "barh",
+  "bg": "#070A14",
+  "fg": "#EEF2FF",
+  "muted": "#8B96B8",
+  "border": "#1E2C4C",
+  "accent": "#5E8DFF",
+  "title": "SattaEX Verified Platform & Economy Components",
+  "xlabel": "Count Verified in Repository Source",
+  "labels": [
+    "Wheel Multiplier Segments",
+    "JavaScript Engines & Core Scripts",
+    "Achievement Badges (engagement.js)",
+    "Interactive Arcade Games",
+    "Seeded Daily Quest Pool",
+    "Postgres Core Tables (000_schema)",
+    "Modular CSS Stylesheets",
+    "Ordered SQL Migrations"
+  ],
+  "values": [54, 18, 15, 11, 9, 6, 5, 4],
+  "colors": [
+    "#FFC94D",
+    "#5E8DFF",
+    "#A78BFA",
+    "#22D3EE",
+    "#2EE6A8",
+    "#3ECF8E",
+    "#818CF8",
+    "#FB923C"
+  ]
+}

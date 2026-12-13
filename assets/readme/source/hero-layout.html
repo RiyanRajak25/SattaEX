@@ -1,0 +1,239 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1200px;
+    height: 420px;
+    overflow: hidden;
+    background: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    position: relative;
+    width: 1200px;
+    height: 420px;
+    border-radius: 26px;
+    background: #070A14;
+    border: 1.5px solid #1E2C4C;
+    overflow: hidden;
+    display: flex;
+    align-items: stretch;
+  }
+  .aurora-1 {
+    position: absolute;
+    left: -90px;
+    top: -120px;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(94, 141, 255, 0.18) 0%, transparent 70%);
+  }
+  .aurora-2 {
+    position: absolute;
+    right: -60px;
+    bottom: -140px;
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.16) 0%, transparent 70%);
+  }
+  .grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(94, 141, 255, 0.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(94, 141, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: linear-gradient(125deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.9) 100%);
+  }
+  .left {
+    position: relative;
+    z-index: 2;
+    width: 635px;
+    padding: 38px 24px 36px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #22D3EE;
+    text-transform: uppercase;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #5E8DFF;
+    box-shadow: 0 0 12px #5E8DFF;
+  }
+  .accent-bar {
+    width: 64px;
+    height: 4px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #5E8DFF 0%, #22D3EE 100%);
+    margin: 12px 0 14px;
+  }
+  .title-main {
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    color: #EEF2FF;
+  }
+  .title-sub {
+    display: block;
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    margin-top: 2px;
+    background: linear-gradient(90deg, #5E8DFF 0%, #22D3EE 55%, #2EE6A8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .desc {
+    margin-top: 14px;
+    font-size: 18.5px;
+    line-height: 1.46;
+    color: #8B96B8;
+    max-width: 550px;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .pill {
+    padding: 6px 11px;
+    border-radius: 99px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid #1E2C4C;
+    background: #0F1628;
+    color: #EEF2FF;
+    white-space: nowrap;
+  }
+  .pill.primary {
+    background: rgba(94, 141, 255, 0.16);
+    border-color: rgba(94, 141, 255, 0.45);
+    color: #93C5FD;
+  }
+  .right {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    padding: 24px 36px 24px 8px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .shot-frame {
+    flex: 1;
+    height: 366px;
+    background: #0B101F;
+    border: 1.5px solid #1E2C4C;
+    border-radius: 20px;
+    padding: 10px;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .shot-frame.secondary {
+    transform: translateY(10px);
+    border-color: rgba(34, 211, 238, 0.35);
+  }
+  .shot-frame.primary {
+    transform: translateY(-6px);
+    border-color: rgba(94, 141, 255, 0.45);
+  }
+  .shot-img-wrap {
+    flex: 1;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #070A14;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .shot-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .shot-foot {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #8B96B8;
+  }
+  .shot-foot .tag-win { color: #2EE6A8; }
+  .shot-foot .tag-gold { color: #FFC94D; }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="aurora-1"></div>
+    <div class="aurora-2"></div>
+    <div class="grid-overlay"></div>
+    <div class="left">
+      <div>
+        <div class="eyebrow">
+          <span class="dot"></span>
+          <span>ZERO-BUILD WEB ARCADE · SUPABASE POSTGRES</span>
+        </div>
+        <div class="accent-bar"></div>
+        <div class="title-main">
+          SattaEX
+          <span class="title-sub">Play Smart. Win Real.</span>
+        </div>
+        <p class="desc">
+          11 HTML5 Canvas &amp; physics mini-games with zero-login guest entry, daily quests, achievement overlays, and atomic Supabase SQL settlement.
+        </p>
+      </div>
+      <div class="pills">
+        <span class="pill primary">11 Game Engines</span>
+        <span class="pill">Zero-Build ES6+</span>
+        <span class="pill">4 SQL Migrations</span>
+        <span class="pill">54-Slot Wheel</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="shot-frame primary">
+        <div class="shot-img-wrap">
+          <img src="./captures/rocket-modal.png" alt="Live Rocket Crash gameplay modal">
+        </div>
+        <div class="shot-foot">
+          <span>ROCKET CRASH</span>
+          <span class="tag-win">1.28× FLYING</span>
+        </div>
+      </div>
+      <div class="shot-frame secondary">
+        <div class="shot-img-wrap">
+          <img src="./captures/wheel-modal.png" alt="Live 54-segment Spin Wheel modal">
+        </div>
+        <div class="shot-foot">
+          <span>SPIN WHEEL</span>
+          <span class="tag-gold">UP TO 50×</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

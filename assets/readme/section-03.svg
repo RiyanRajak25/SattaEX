@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="144" viewBox="0 0 1200 144" role="img" aria-labelledby="title desc">
+  <title id="title">Atomic Settlement, Platform Counts &amp; Verification</title>
+  <desc id="desc">SQL RPC &amp; CHECKS — Atomic Settlement, Platform Counts &amp; Verification</desc>
+  <defs>
+    <pattern id="sec-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#EEF2FF" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect x="1" y="1" width="1198" height="142" rx="22" fill="#070A14" stroke="#1E2C4C" stroke-width="1.5"/>
+  <rect x="1" y="1" width="1198" height="142" rx="22" fill="url(#sec-grid)"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="54" y="38" fill="#8B96B8" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="16" font-weight="700" letter-spacing="2.4">03 · SQL RPC &amp; CHECKS</text>
+    <rect x="54" y="52" width="54" height="5" rx="2.5" fill="#2EE6A8"/>
+    <text x="54" y="108" fill="#EEF2FF" font-size="42" font-weight="780" letter-spacing="-0.8">Atomic Settlement, Platform Counts &amp; Verification</text>
+    <text x="1082" y="110" fill="#EEF2FF" fill-opacity="0.10" font-size="76" font-weight="820" text-anchor="end">03</text>
+    <circle cx="1126" cy="72" r="8" fill="#2EE6A8"/>
+  </g>
+</svg>

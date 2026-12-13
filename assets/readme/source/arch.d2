@@ -1,0 +1,33 @@
+direction: down
+
+edge: Static Edge & Security Headers {
+  vercel: Vercel Config (vercel.json)
+  cf_pages: Cloudflare Pages (_headers)
+}
+
+client: Browser Client (index.html + 5 CSS Token Layers) {
+  entry: Guest Splash\n(localStorage)
+  engines: 11 Game Engines\n(Canvas + Physics)
+  admin: Admin Panel\n(admin1.html)
+}
+
+logic: Economy & Engagement Core {
+  economy: economy.js\n(Balances + Tiers)
+  engagement: engagement.js\n(XP + 9 Quests + FX)
+  auth_mod: auth.js\n(Guest->Profile Merge)
+}
+
+backend: Supabase Platform {
+  sb_auth: Supabase Auth\n(@players.sattaex.app)
+  pg_db: Postgres + RLS\n(6 Core Tables)
+  pg_rpc: Trigger + settle_round()\n(Atomic Row Lock)
+}
+
+edge -> client: CSP + Static Serve
+client.entry -> client.engines: 500 Free Tokens
+client.engines -> logic.economy: Settlement
+logic.economy -> logic.engagement: XP + Quests
+logic.auth_mod -> backend.sb_auth: Signup / Merge
+logic.economy -> backend.pg_db: Profiles + Sessions
+logic.economy -> backend.pg_rpc: Atomic RPC
+client.admin -> backend.pg_db: Redeems + Moderation

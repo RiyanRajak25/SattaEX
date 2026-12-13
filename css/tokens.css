@@ -1,0 +1,60 @@
+/* ═══════════════════════════════════════════════════════════════════
+   SATTAEX DESIGN TOKENS — clean modern dark system
+   ═══════════════════════════════════════════════════════════════════ */
+:root{
+  /* Surfaces */
+  --bg:#070a14;
+  --bg-2:#0b101f;
+  --panel:rgba(15,22,40,.72);
+  --panel-solid:#0f1628;
+  --panel-2:rgba(22,32,56,.66);
+  --panel-3:rgba(30,44,76,.55);
+  --inset:rgba(6,10,22,.75);
+
+  /* Lines */
+  --bd:rgba(255,255,255,.08);
+  --bd-2:rgba(255,255,255,.14);
+  --bd-accent:rgba(94,141,255,.35);
+
+  /* Brand */
+  --accent:#5e8dff;          /* electric indigo */
+  --accent-2:#22d3ee;        /* cyan */
+  --accent-grad:linear-gradient(135deg,#5e8dff 0%,#22d3ee 100%);
+  --accent-grad-2:linear-gradient(135deg,#818cf8 0%,#22d3ee 100%);
+  --accent-soft:rgba(94,141,255,.14);
+
+  /* Semantic */
+  --win:#2ee6a8;
+  --win-soft:rgba(46,230,168,.12);
+  --loss:#ff4d6d;
+  --loss-soft:rgba(255,77,109,.12);
+  --gold:#ffc94d;
+  --gold-soft:rgba(255,201,77,.12);
+  --purple:#a78bfa;
+  --purple-soft:rgba(167,139,250,.14);
+  --orange:#fb923c;
+
+  /* Text */
+  --text:#eef2ff;
+  --muted:#8b96b8;
+  --faint:#5b6580;
+
+  /* Effects */
+  --radius-s:12px;
+  --radius-m:16px;
+  --radius-l:22px;
+  --radius-xl:28px;
+  --shadow-card:0 12px 32px -12px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07);
+  --shadow-pop:0 24px 60px -18px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.06);
+  --shadow-glow:0 0 28px rgba(94,141,255,.28);
+  --ease-spring:cubic-bezier(.16,1,.3,1);
+  --ease-out:cubic-bezier(.22,1,.36,1);
+
+  /* Legacy aliases used across game markup */
+  --green:var(--win);
+  --red:var(--loss);
+  --blue:var(--accent-2);
+  --cyan:var(--accent-2);
+  --glass:var(--panel);
+  --glass-bd:1px solid var(--bd);
+}

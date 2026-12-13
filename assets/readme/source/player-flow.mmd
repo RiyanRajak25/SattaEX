@@ -1,0 +1,8 @@
+flowchart TD
+  G["Guest Entry (500 Free Tokens)"] -->|"Play via localStorage"| P["11 Arcade & Event Engines"]
+  A["Supabase Signup / Login"] -->|"Auto Merge Guest Data"| P
+  P -->|"Pre-Deduct Stake / Entry Fee"| S["Round Outcome Evaluated"]
+  S -->|"economy.js finishGame()"| E["XP, Level-Up & Daily Quests"]
+  E -->|"Save History + Balance"| DB["Cloud Profiles & game_sessions"]
+  DB -->|"Tier Balance + Wager Met"| R["Redeem Tier (29 / 99 / 249 INR)"]
+  R -->|"admin1.html Moderation"| D["Approved Reward Code"]

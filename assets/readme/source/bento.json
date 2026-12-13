@@ -1,0 +1,45 @@
+{
+  "palette": {
+    "bg": "#070A14",
+    "card": "#0F1628",
+    "border": "#1E2C4C",
+    "fg": "#EEF2FF",
+    "muted": "#8B96B8",
+    "accent": "#5E8DFF",
+    "accent2": "#22D3EE"
+  },
+  "eyebrow": "CORE PLATFORM CAPABILITIES",
+  "title": "Modular Arcade & Economy Engine",
+  "cols": 2,
+  "cardHeight": 176,
+  "cards": [
+    {
+      "tag": "INSTANT ENTRY",
+      "title": "Guest-First Play & Auth Merge",
+      "body": "Start with 500 local tokens via display name alone, then auto-merge balance, XP, quests, and history into Supabase.",
+      "slug": "javascript",
+      "accent": "#5E8DFF"
+    },
+    {
+      "tag": "11 GAME MODULES",
+      "title": "Zero-Build Canvas & Physics",
+      "body": "Crash curves, 8-row Plinko pegs, 54-slot Wheel, 5x5 Mines, Bullseye wind drift, BTC UP/DOWN, and dynamic bet events.",
+      "slug": "html5",
+      "accent": "#22D3EE"
+    },
+    {
+      "tag": "RETENTION LOOP",
+      "title": "XP Levels, Quests & Streaks",
+      "body": "Rotates 3 seeded daily quests from 9 definitions, tracks 15 achievements with confetti overlays, and scales daily streaks.",
+      "slug": "css",
+      "accent": "#2EE6A8"
+    },
+    {
+      "tag": "ECONOMY & OPS",
+      "title": "Atomic Settlement & Admin Console",
+      "body": "Tiered reward redemptions, weekly capped free claims, and admin1.html moderation backed by 4 Postgres SQL migrations.",
+      "slug": "supabase",
+      "accent": "#FFC94D"
+    }
+  ]
+}
